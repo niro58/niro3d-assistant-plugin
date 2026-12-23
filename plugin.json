@@ -1,0 +1,160 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "niro3d",
+  "version": "1.0.0",
+  "description": "Prices a 3D model for printing and makes a page with the model and its price.",
+  "author": {
+    "name": "Niro 3D",
+    "email": "info@niro3d.cz",
+    "url": "https://www.niro3d.cz"
+  },
+  "homepage": "https://www.niro3d.cz/en",
+  "license": "MIT",
+  "keywords": [
+    "3d printing",
+    "3d print",
+    "stl",
+    "3mf",
+    "obj",
+    "quote",
+    "price",
+    "pla",
+    "petg",
+    "prototype",
+    "custom parts"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Niro 3D",
+        "shortDescription": "Price and quote 3D prints",
+        "longDescription": "Niro 3D is a 3D printing shop in Prague that prints your own model and ships it across Europe.\n\nIn a chat you can:\n- see the plastics and colours in stock, the largest part we print and delivery by country\n- price an STL, 3MF or OBJ model at the size, plastic, colour and number of pieces you choose, with delivery\n- change the size, plastic or number of pieces without sending the model again\n- make a page on niro3d.cz with the model in 3D and its price, valid for 30 days\n\nSend the model as a file or as a public download link. With neither, you get a link to upload it on niro3d.cz. No account is needed.\n\nLimits: files up to 50 MB, printing in PLA and PETG only, delivery within Europe. Niro 3D does not design models. Ordering and payment happen on niro3d.cz, never in the chat. To price a model we store a copy of it; the privacy policy says for how long.",
+        "developerName": "Niro 3D",
+        "category": "Shopping",
+        "capabilities": [
+          "List plastics, colours and delivery",
+          "Price a 3D model",
+          "Make a quote page"
+        ],
+        "websiteURL": "https://www.niro3d.cz/en",
+        "supportURL": "https://www.niro3d.cz/en/contact",
+        "privacyPolicyURL": "https://www.niro3d.cz/en/terms/privacy",
+        "termsOfServiceURL": "https://www.niro3d.cz/en/terms",
+        "defaultPrompt": [
+          "What plastics and colours can you print in?",
+          "How much would it cost to print this model in PETG?",
+          "Price 5 pieces of this model and make a quote page."
+        ],
+        "brandColor": "#1A1A1A",
+        "brandColorDark": "#4A9FD8",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List plastics, colours and delivery",
+              "prompt": "What plastics and colours can Niro 3D print in, and what does delivery to Germany cost?",
+              "tools_triggered": "list_print_options",
+              "expected_behavior": "Names the plastics with their colours in stock and gives the delivery price and working days for Germany."
+            },
+            {
+              "description": "Price a model from a link",
+              "prompt": "Price this model in PETG, 3 pieces, delivered to Czechia: https://github.com/CreativeTools/3DBenchy/raw/master/Single-part/3DBenchy.stl",
+              "tools_triggered": "price_model",
+              "expected_behavior": "Gives the print price for 3 pieces in PETG, the delivery price and the total. While the price is being worked out it says so and asks again with the same job."
+            },
+            {
+              "description": "Change the choice of a priced model",
+              "prompt": "What does this cost to print in PLA, and how much for 10 pieces? https://github.com/CreativeTools/3DBenchy/raw/master/Single-part/3DBenchy.stl",
+              "tools_triggered": "price_model",
+              "expected_behavior": "Gives the price of 1 piece in PLA, then of 10 pieces, using the same job without fetching the model again."
+            },
+            {
+              "description": "Make a quote page",
+              "prompt": "Price this model in PETG and make a quote page for it: https://github.com/CreativeTools/3DBenchy/raw/master/Single-part/3DBenchy.stl",
+              "tools_triggered": "price_model, make_quote_link",
+              "expected_behavior": "Gives the price and one link to a page on niro3d.cz that shows the model in 3D with the same print price, and says until when it is valid."
+            },
+            {
+              "description": "A model on the person's computer",
+              "prompt": "I have an STL on my computer and cannot attach it here. How much would it cost to print with Niro 3D?",
+              "tools_triggered": "price_model",
+              "expected_behavior": "Gives a link to the upload page on niro3d.cz and says the price can be asked for here once the model is uploaded."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Designing a model",
+              "prompt": "Design me a 3D model of a cat."
+            },
+            {
+              "description": "Paying in the chat",
+              "prompt": "Pay for my Niro 3D order with my card."
+            },
+            {
+              "description": "Unrelated question",
+              "prompt": "What is the weather in Prague tomorrow?"
+            }
+          ]
+        },
+        "commerce": true,
+        "commerce_description": "Niro 3D sells printed physical objects. The plugin gives prices and a link to a quote page on niro3d.cz. It never links to a checkout and takes no payment; the person orders and pays on niro3d.cz."
+      },
+      "publication": {
+        "countries": [
+          "AT",
+          "BE",
+          "BG",
+          "CY",
+          "CZ",
+          "DE",
+          "DK",
+          "EE",
+          "ES",
+          "FI",
+          "FR",
+          "GR",
+          "HR",
+          "HU",
+          "IE",
+          "IT",
+          "LT",
+          "LU",
+          "LV",
+          "MT",
+          "NL",
+          "PL",
+          "PT",
+          "RO",
+          "SE",
+          "SI",
+          "SK",
+          "IS",
+          "LI",
+          "AL",
+          "AD",
+          "BA",
+          "GI",
+          "MC",
+          "MD",
+          "ME",
+          "MK",
+          "RS",
+          "SM",
+          "UA",
+          "VA",
+          "XK"
+        ],
+        "release_notes": "First release: print options, the price of a model with delivery, and a quote page.",
+        "translations": {
+          "cs-CZ": {
+            "subtitle": "Cena 3D tisku vašeho modelu",
+            "description": "Niro 3D je pražská dílna 3D tisku, která vytiskne váš vlastní model a pošle ho po Evropě.\n\nV chatu můžete:\n- zjistit, jaké plasty a barvy jsou skladem, jak velký díl vytiskneme a kolik stojí doprava\n- spočítat cenu modelu STL, 3MF nebo OBJ ve zvolené velikosti, plastu, barvě a počtu kusů i s dopravou\n- změnit velikost, plast nebo počet kusů, aniž byste model posílali znovu\n- vytvořit na niro3d.cz stránku s modelem ve 3D a jeho cenou, platnou 30 dní\n\nModel pošlete jako soubor nebo jako veřejný odkaz ke stažení. Když nemáte ani jedno, dostanete odkaz, kde ho na niro3d.cz nahrajete. Účet nepotřebujete.\n\nOmezení: soubory do 50 MB, tisk jen z PLA a PETG, doručení v rámci Evropy. Modely nenavrhujeme. Objednávka a platba probíhají na niro3d.cz, nikdy v chatu. Abychom model nacenili, uložíme si jeho kopii; jak dlouho ji držíme, najdete v zásadách ochrany osobních údajů."
+          }
+        }
+      }
+    }
+  }
+}

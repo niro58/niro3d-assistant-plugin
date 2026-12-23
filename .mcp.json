@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "niro3d": {
+      "type": "http",
+      "url": "https://www.niro3d.cz/api/mcp"
+    }
+  }
+}

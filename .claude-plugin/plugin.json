@@ -1,0 +1,31 @@
+{
+  "name": "niro3d",
+  "displayName": "Niro 3D",
+  "version": "1.0.0",
+  "description": "Prices a 3D model for printing and makes a page with the model and its price.",
+  "author": {
+    "name": "Niro 3D",
+    "email": "info@niro3d.cz",
+    "url": "https://www.niro3d.cz"
+  },
+  "homepage": "https://www.niro3d.cz/en",
+  "license": "MIT",
+  "keywords": [
+    "3d printing",
+    "3d print",
+    "stl",
+    "3mf",
+    "obj",
+    "quote",
+    "price",
+    "pla",
+    "petg",
+    "prototype",
+    "custom parts"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://github.com/niro58/niro3d-assistant-plugin#readme",
+  "supportUrl": "https://www.niro3d.cz/en/contact",
+  "privacyPolicyUrl": "https://www.niro3d.cz/en/terms/privacy",
+  "termsOfServiceUrl": "https://www.niro3d.cz/en/terms"
+}
