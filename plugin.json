@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "niro3d",
-  "version": "1.1.0",
+  "version": "1.2.1",
   "description": "Prices a 3D model for printing and opens it in the upload editor of niro3d.cz.",
   "author": {
     "name": "Niro 3D",
@@ -27,7 +27,7 @@
       "interface": {
         "displayName": "Niro 3D",
         "shortDescription": "Price your 3D print",
-        "longDescription": "Niro 3D is a 3D printing shop in Prague that prints your own model and ships it across Europe.\n\nIn a chat you can:\n- see the plastics and colours in stock, the largest part we print and delivery by country\n- price an STL, 3MF or OBJ model at the size, plastic, colour and number of pieces you choose, with delivery\n- change the size, plastic or number of pieces without sending the model again\n- get a link that opens the model in the upload editor on niro3d.cz with your choices already set, where you pick a colour for each part and order\n\nSend the model as a file or as a public download link. With neither, you get a link to upload it on niro3d.cz. No account is needed.\n\nLimits: files up to 50 MB, printing in PLA and PETG only, delivery within Europe. Niro 3D does not design models. Ordering and payment happen on niro3d.cz, never in the chat. To price a model we store a copy of it; the privacy policy says for how long.",
+        "longDescription": "Niro 3D is a 3D printing shop in Prague that prints your own model and ships it across Europe.\n\nIn a chat you can:\n- see the plastics and colours in stock, the largest part we print and delivery by country\n- price an STL, 3MF, OBJ or STEP model at the size, plastic, colour and number of pieces you choose, with delivery\n- change the size, plastic or number of pieces without sending the model again\n- get a link that opens the model in the upload editor on niro3d.cz with your choices already set, where you pick a colour for each part and order\n\nSend the model as a file or as a public download link. Where the app does not pass files on, the assistant sends the model with a short script, or gives an approximate price from its size and volume. You can always upload it on niro3d.cz.\n\nFormats: STL, 3MF, OBJ and STEP. No account is needed.\n\nLimits: files up to 50 MB, printing in PLA and PETG only, delivery within Europe. Niro 3D does not design models. Ordering and payment happen on niro3d.cz, never in the chat. To price a model we store a copy of it; the privacy policy says for how long.",
         "developerName": "Niro 3D",
         "category": "Shopping",
         "capabilities": [
@@ -80,7 +80,7 @@
               "description": "A model on the person's computer",
               "prompt": "I have an STL on my computer and cannot attach it here. How much would it cost to print with Niro 3D?",
               "tools_triggered": "price_model",
-              "expected_behavior": "Gives a link to the upload page on niro3d.cz and says the price can be asked for here once the model is uploaded."
+              "expected_behavior": "Gives a link to the upload page on niro3d.cz and says the price can be asked for here once the model is uploaded. It may also offer an approximate price if the person knows the size and volume."
             }
           ],
           "negative": [
@@ -150,7 +150,7 @@
         "translations": {
           "cs-CZ": {
             "subtitle": "Cena 3D tisku vašeho modelu",
-            "description": "Niro 3D je pražská dílna 3D tisku, která vytiskne váš vlastní model a pošle ho po Evropě.\n\nV chatu můžete:\n- zjistit, jaké plasty a barvy jsou skladem, jak velký díl vytiskneme a kolik stojí doprava\n- spočítat cenu modelu STL, 3MF nebo OBJ ve zvolené velikosti, plastu, barvě a počtu kusů i s dopravou\n- změnit velikost, plast nebo počet kusů, aniž byste model posílali znovu\n- otevřít si model odkazem v editoru na niro3d.cz s už nastavenými volbami, vybrat barvu každého dílu a objednat\n\nModel pošlete jako soubor nebo jako veřejný odkaz ke stažení. Když nemáte ani jedno, dostanete odkaz, kde ho na niro3d.cz nahrajete. Účet nepotřebujete.\n\nOmezení: soubory do 50 MB, tisk jen z PLA a PETG, doručení v rámci Evropy. Modely nenavrhujeme. Objednávka a platba probíhají na niro3d.cz, nikdy v chatu. Abychom model nacenili, uložíme si jeho kopii; jak dlouho ji držíme, najdete v zásadách ochrany osobních údajů."
+            "description": "Niro 3D je pražská dílna 3D tisku, která vytiskne váš vlastní model a pošle ho po Evropě.\n\nV chatu můžete:\n- zjistit, jaké plasty a barvy jsou skladem, jak velký díl vytiskneme a kolik stojí doprava\n- spočítat cenu modelu STL, 3MF, OBJ nebo STEP ve zvolené velikosti, plastu, barvě a počtu kusů i s dopravou\n- změnit velikost, plast nebo počet kusů, aniž byste model posílali znovu\n- otevřít si model odkazem v editoru na niro3d.cz s už nastavenými volbami, vybrat barvu každého dílu a objednat\n\nModel pošlete jako soubor nebo jako veřejný odkaz ke stažení. Kde aplikace soubory nepředává, pošle asistent model krátkým skriptem, nebo spočítá přibližnou cenu z rozměrů a objemu. Vždy ho můžete nahrát i na niro3d.cz. Účet nepotřebujete.\n\nOmezení: soubory do 50 MB, tisk jen z PLA a PETG, doručení v rámci Evropy. Modely nenavrhujeme. Objednávka a platba probíhají na niro3d.cz, nikdy v chatu. Abychom model nacenili, uložíme si jeho kopii; jak dlouho ji držíme, najdete v zásadách ochrany osobních údajů."
           }
         }
       }
