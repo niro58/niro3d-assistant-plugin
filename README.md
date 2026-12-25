@@ -11,6 +11,8 @@ Niro 3D is a 3D printing shop in Prague that prints your own model and ships it 
 - "And in PLA, 10 cm long?"
 - "Give me a link where I can pick the colours and order."
 
+The model can be your own design, one made with an AI 3D tool, or one you downloaded and are allowed to have printed. No model? Personalise one of our gifts, pick a ready-made model, or ask us to model a simple part on niro3d.cz.
+
 Send an STL, 3MF, OBJ or STEP model of up to 50 MB as a public download link, or attach the file in the chat:
 
 - **ChatGPT** passes the file on.
@@ -30,7 +32,7 @@ The plugin connects to one server, `https://www.niro3d.cz/api/mcp`, and installs
 | Send a piece of the model | Takes over a model from a chat in checked pieces, then prices it like any other |
 | Open in the upload editor | Gives a link that opens your model on niro3d.cz with the size, plastic and pieces already set. There you pick a colour for each part and order. Everyone who opens the link gets their own copy; it works for about 30 days |
 
-Printing is in PLA and PETG, with delivery within Europe. Niro 3D does not design models. You order and pay on niro3d.cz, never in the chat.
+Printing is in PLA and PETG, with delivery within Europe. The tool does not make models. You order and pay on niro3d.cz, never in the chat.
 
 ## Add it without a directory
 
